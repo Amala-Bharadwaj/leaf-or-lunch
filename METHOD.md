@@ -1,6 +1,6 @@
 # Leaf or Lunch: method plan
 
-Status: plan only. No modelling code exists yet. The choice of method, validation and decline rule is open.
+Status: method B is built and validated (Dec 5, 2026). Results and open questions are at the end.
 
 ## The quantity
 
@@ -40,3 +40,61 @@ A district-month gets no split when any of these hold, with the threshold hers t
 - the district had no service yet, or started within the last three months;
 - the month is January (Christmas trees) or within two months of a known policy step not in the model;
 - the district fails its leave-one-out check.
+
+## Decisions (hers, Dec 5, 2026)
+
+- Method B, with A as the baseline and C as a check.
+- Decline when the 90 percent range on food share is wider than 40 percentage points, checked against the held-out leaf tons before locking it.
+
+## As built
+
+Code: load.py (data), model.py (food curve, B fit, A baseline), run.py (bootstrap, validation, exports). Run with `uv run python run.py 200`.
+
+- Window Oct 2022 to Oct 2026, 2,119 served district-months.
+- Food curve: a two-way fit on log tons of the 12 Manhattan districts (chosen as the yardless set by borough, not by leaf history, so the leaf data stays held out).
+- B: tons = a[district, era] times food curve plus b[district, era] times yard profile, all nonnegative. Three eras: before Oct 2024 (leaf collection moved into the bin, Manhattan started), Oct 2024 to Mar 2025, and from Apr 2025 (enforcement). WCS shares enter as a squared penalty with weight 10 on the tons-weighted yard share of Oct to Dec 2022 and Apr to Jun 2023.
+- Ranges: 200 bootstrap fits, each resampling the template districts, resampling each district's residual ratios across months, and moving the WCS targets by a normal draw with a 5 point standard deviation.
+- Fitting skips January and each new district's first month. Held-out leaf measure: mean yearly separate leaf tons over the years each district had it (1993 to 2023, 50 districts).
+
+Implementation choices made by me, not her, that she should know:
+- The yard profile is one value per calendar month, repeated every year. With a free value per month, the food versus yard level can be shifted independently inside each era without changing the fit, so only the era with the WCS sorts was pinned and the other two landed wherever the optimizer started. An earlier free-month version scored better on the leaf check (0.89) but that number came from an unidentified fit, so it is not reported as a result.
+- Era boundaries, penalty weight 10, the 5 point target noise, the 10 percent yardless pass mark and the Oct to Dec and Apr to Jun season months are my defaults.
+
+## Results
+
+Held-out leaf tons, Spearman over 50 districts, fall 2025:
+
+| Signal | Yard tons | Yard share |
+|---|---|---|
+| B | 0.76 (90 percent bootstrap 0.65 to 0.80) | 0.57 |
+| A, winter floor | 0.87 | 0.66 |
+| Nov to Feb ratio | not a tonnage | 0.74 |
+| Total fall organics tons, no split | 0.84 | not a share |
+
+B does not beat A or the raw ratio. Total tons alone reach 0.84, so tonnage correlations mostly measure district size, and the share column is the fairer test.
+
+WCS seasons, yard share: study 88.3 and 61.9 percent; B 86.5 and 73.6 (B was fitted toward these); A 56.6 and 31.1 (A never sees them). Citywide food share, Nov 2025 to Oct 2026: B 80 percent, A 75 percent.
+
+C check (23 districts in the fall after their separate leaf pickup ended, Queens 2022, Bronx and Staten Island 2024): yard tons in the bin were about 4 times the previous fall's separate leaf tons for both B (median 3.95) and A (3.85). Spearman with the previous leaf tons: B 0.72, A 0.80.
+
+Yardless leave-one-out: MN03 (19 percent yard), MN08 (10.1) and MN11 (25) fail the 10 percent mark under B and are declined. Under A all 12 pass except MN02 at 10.2.
+
+Answered versus declined, at the 40 point rule: 1,480 of 2,119 served district-months answered. Declined: 263 for range width, 160 January, 156 first three months of service, 60 failed yardless check.
+
+Threshold check against held-out leaf tons:
+
+| Max width (points) | Share of eligible answered | Held-out districts with all fall answered | Spearman, those districts |
+|---|---|---|---|
+| 20 | 55 percent | 10 | 0.88 |
+| 30 | 74 percent | 26 | 0.88 |
+| 40 | 85 percent | 39 | 0.86 |
+| 50 | 94 percent | 45 | 0.80 |
+| 100 | 100 percent | 48 | 0.78 |
+
+The 40 point rule does separate better estimates from worse ones (0.86 answered against 0.78 for all). The threshold has not been changed.
+
+## Open for her
+
+- B loses to A on the held-out check. Options: keep B and report that honestly, make A the main estimator with B as a comparison, or change B (for example yard loading per district that varies by season). Any change made after seeing the held-out result costs that check its independence.
+- A and B disagree on what February holds, which is where they disagree most. A assumes February has no yard. B, pulled by the WCS shares, puts yard in every month.
+- Whether to keep the 40 point threshold.

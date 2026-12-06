@@ -1,0 +1,328 @@
+{
+ "held_out_leaf_districts": 50,
+ "spearman_vs_past_leaf_tons": {
+  "model_b_fall_yard_tons": 0.7633525676419242,
+  "baseline_a_fall_yard_tons": 0.8652308581331406,
+  "nov_to_feb_ratio": 0.7439615846338534,
+  "fall_total_tons": 0.8407683073229291,
+  "model_b_fall_yard_share": 0.5710374804438959,
+  "baseline_a_fall_yard_share": 0.6636413841380843
+ },
+ "model_b_fall_yard_tons_spearman_90pct": [
+  0.6497995585302055,
+  0.802180124603958
+ ],
+ "yardless_leave_one_out": {
+  "MN01": {
+   "model_b": 0.0,
+   "baseline_a": 0.055654753458788855
+  },
+  "MN02": {
+   "model_b": 0.0,
+   "baseline_a": 0.1015297953028133
+  },
+  "MN03": {
+   "model_b": 0.19296169147875208,
+   "baseline_a": 0.13776579756684765
+  },
+  "MN04": {
+   "model_b": 0.0,
+   "baseline_a": 0.005504744300653297
+  },
+  "MN05": {
+   "model_b": 0.0,
+   "baseline_a": 0.0241704641819262
+  },
+  "MN06": {
+   "model_b": 0.0,
+   "baseline_a": 0.017376506820348973
+  },
+  "MN07": {
+   "model_b": 0.0349944729158173,
+   "baseline_a": 9.486551879307077e-18
+  },
+  "MN08": {
+   "model_b": 0.10127256153037902,
+   "baseline_a": 0.00039325189894184556
+  },
+  "MN09": {
+   "model_b": 0.04230324344096302,
+   "baseline_a": 0.01721391436914384
+  },
+  "MN10": {
+   "model_b": 0.06770067332775832,
+   "baseline_a": 0.13642904173678017
+  },
+  "MN11": {
+   "model_b": 0.2531807174273815,
+   "baseline_a": 0.13142930946291342
+  },
+  "MN12": {
+   "model_b": 0.018636892058203243,
+   "baseline_a": 0.06835992835460089
+  }
+ },
+ "yardless_failed": [
+  "MN03",
+  "MN08",
+  "MN11"
+ ],
+ "c_check_leaf_switch": {
+  "districts": 23,
+  "median_b_yard_over_previous_leaves": 3.9533138094838867,
+  "median_a_yard_over_previous_leaves": 3.845937244697739,
+  "spearman_b": 0.7171121213204193,
+  "spearman_a": 0.8031655758788697,
+  "rows": [
+   {
+    "district": "QN01",
+    "fall": "2022",
+    "previous_separate_leaf_tons": 29.6,
+    "bin_tons": 245.10000000000002,
+    "model_b_yard_tons": 238.66776558421674,
+    "baseline_a_yard_tons": 113.88842460100814
+   },
+   {
+    "district": "QN02",
+    "fall": "2022",
+    "previous_separate_leaf_tons": 33.3,
+    "bin_tons": 94.3,
+    "model_b_yard_tons": 99.4014197632756,
+    "baseline_a_yard_tons": 32.69169757251636
+   },
+   {
+    "district": "QN03",
+    "fall": "2022",
+    "previous_separate_leaf_tons": 5.4,
+    "bin_tons": 106.69999999999999,
+    "model_b_yard_tons": 104.14201545487778,
+    "baseline_a_yard_tons": 43.68082041768848
+   },
+   {
+    "district": "QN04",
+    "fall": "2022",
+    "previous_separate_leaf_tons": 5.6,
+    "bin_tons": 77.6,
+    "model_b_yard_tons": 76.30247722587697,
+    "baseline_a_yard_tons": 37.39000108740571
+   },
+   {
+    "district": "QN05",
+    "fall": "2022",
+    "previous_separate_leaf_tons": 7.5,
+    "bin_tons": 323.0,
+    "model_b_yard_tons": 353.8516647623474,
+    "baseline_a_yard_tons": 228.23608443406144
+   },
+   {
+    "district": "QN06",
+    "fall": "2022",
+    "previous_separate_leaf_tons": 94.0,
+    "bin_tons": 269.1,
+    "model_b_yard_tons": 265.02888241386773,
+    "baseline_a_yard_tons": 200.90760418331962
+   },
+   {
+    "district": "QN07",
+    "fall": "2022",
+    "previous_separate_leaf_tons": 183.4,
+    "bin_tons": 528.1,
+    "model_b_yard_tons": 463.9770220027683,
+    "baseline_a_yard_tons": 381.6039220903729
+   },
+   {
+    "district": "QN08",
+    "fall": "2022",
+    "previous_separate_leaf_tons": 100.6,
+    "bin_tons": 359.1,
+    "model_b_yard_tons": 311.0689956205715,
+    "baseline_a_yard_tons": 222.2449159816966
+   },
+   {
+    "district": "QN09",
+    "fall": "2022",
+    "previous_separate_leaf_tons": 26.4,
+    "bin_tons": 414.4,
+    "model_b_yard_tons": 443.7947209585301,
+    "baseline_a_yard_tons": 247.21105715289747
+   },
+   {
+    "district": "QN10",
+    "fall": "2022",
+    "previous_separate_leaf_tons": 43.5,
+    "bin_tons": 346.5,
+    "model_b_yard_tons": 251.75158120098075,
+    "baseline_a_yard_tons": 259.4959087856147
+   },
+   {
+    "district": "QN11",
+    "fall": "2022",
+    "previous_separate_leaf_tons": 165.9,
+    "bin_tons": 593.6,
+    "model_b_yard_tons": 512.8844653836898,
+    "baseline_a_yard_tons": 461.9181322160655
+   },
+   {
+    "district": "QN12",
+    "fall": "2022",
+    "previous_separate_leaf_tons": 224.3,
+    "bin_tons": 899.0999999999999,
+    "model_b_yard_tons": 852.3352843484658,
+    "baseline_a_yard_tons": 679.9437486167375
+   },
+   {
+    "district": "QN13",
+    "fall": "2022",
+    "previous_separate_leaf_tons": 94.1,
+    "bin_tons": 534.5,
+    "model_b_yard_tons": 464.36141911286416,
+    "baseline_a_yard_tons": 361.90269472605723
+   },
+   {
+    "district": "QN14",
+    "fall": "2022",
+    "previous_separate_leaf_tons": 3.4,
+    "bin_tons": 206.8,
+    "model_b_yard_tons": 145.56836717597076,
+    "baseline_a_yard_tons": 124.26368644256962
+   },
+   {
+    "district": "BX07",
+    "fall": "2024",
+    "previous_separate_leaf_tons": 17.2,
+    "bin_tons": 19.1,
+    "model_b_yard_tons": 6.8561790363265995,
+    "baseline_a_yard_tons": 9.067065521948717
+   },
+   {
+    "district": "BX08",
+    "fall": "2024",
+    "previous_separate_leaf_tons": 25.9,
+    "bin_tons": 172.1,
+    "model_b_yard_tons": 75.50452400252234,
+    "baseline_a_yard_tons": 67.70970554979974
+   },
+   {
+    "district": "BX09",
+    "fall": "2024",
+    "previous_separate_leaf_tons": 20.1,
+    "bin_tons": 143.0,
+    "model_b_yard_tons": 114.11508854894282,
+    "baseline_a_yard_tons": 102.39050330312575
+   },
+   {
+    "district": "BX10",
+    "fall": "2024",
+    "previous_separate_leaf_tons": 25.9,
+    "bin_tons": 186.7,
+    "model_b_yard_tons": 102.39082766563266,
+    "baseline_a_yard_tons": 119.33601136165566
+   },
+   {
+    "district": "BX11",
+    "fall": "2024",
+    "previous_separate_leaf_tons": 25.9,
+    "bin_tons": 195.79999999999998,
+    "model_b_yard_tons": 140.5943530041937,
+    "baseline_a_yard_tons": 137.99118705503784
+   },
+   {
+    "district": "BX12",
+    "fall": "2024",
+    "previous_separate_leaf_tons": 43.2,
+    "bin_tons": 323.3,
+    "model_b_yard_tons": 183.35778988142962,
+    "baseline_a_yard_tons": 220.34298190380707
+   },
+   {
+    "district": "SI01",
+    "fall": "2024",
+    "previous_separate_leaf_tons": 531.6,
+    "bin_tons": 786.2,
+    "model_b_yard_tons": 447.85567180747773,
+    "baseline_a_yard_tons": 556.3980245741586
+   },
+   {
+    "district": "SI02",
+    "fall": "2024",
+    "previous_separate_leaf_tons": 275.3,
+    "bin_tons": 639.0,
+    "model_b_yard_tons": 335.68437795801685,
+    "baseline_a_yard_tons": 404.6593161198022
+   },
+   {
+    "district": "SI03",
+    "fall": "2024",
+    "previous_separate_leaf_tons": 572.9,
+    "bin_tons": 785.3,
+    "model_b_yard_tons": 431.7908524092852,
+    "baseline_a_yard_tons": 494.1060207441783
+   }
+  ]
+ },
+ "wcs_season_yard_share": {
+  "fall 2022": {
+   "study": 0.883,
+   "model_b": 0.8645830725359717,
+   "baseline_a": 0.566128371028813
+  },
+  "spring 2023": {
+   "study": 0.619,
+   "model_b": 0.7364684892524951,
+   "baseline_a": 0.3112946486692738
+  }
+ },
+ "citywide_food_share_last_12_months": {
+  "model_b": 0.804936827073954,
+  "baseline_a": 0.7544443414759696
+ },
+ "district_months": {
+  "served": 2119,
+  "answered": 1480,
+  "declined_by_reason": {
+   "range wider than 40 points": 263,
+   "January includes Christmas trees": 160,
+   "first months of service": 156,
+   "failed the yardless check": 60
+  }
+ },
+ "width_threshold_sweep": [
+  {
+   "max_width_points": 20,
+   "answered_share_of_eligible": 0.5450372920252439,
+   "held_out_districts_answered_all_fall": 10,
+   "spearman_answered": 0.8753839828992931
+  },
+  {
+   "max_width_points": 30,
+   "answered_share_of_eligible": 0.7412507171543317,
+   "held_out_districts_answered_all_fall": 26,
+   "spearman_answered": 0.8829971276674305
+  },
+  {
+   "max_width_points": 40,
+   "answered_share_of_eligible": 0.8491107286288009,
+   "held_out_districts_answered_all_fall": 39,
+   "spearman_answered": 0.8577216289340407
+  },
+  {
+   "max_width_points": 50,
+   "answered_share_of_eligible": 0.9363166953528399,
+   "held_out_districts_answered_all_fall": 45,
+   "spearman_answered": 0.7993410648063143
+  },
+  {
+   "max_width_points": 60,
+   "answered_share_of_eligible": 0.9793459552495697,
+   "held_out_districts_answered_all_fall": 46,
+   "spearman_answered": 0.7878470454985604
+  },
+  {
+   "max_width_points": 100,
+   "answered_share_of_eligible": 1.0,
+   "held_out_districts_answered_all_fall": 48,
+   "spearman_answered": 0.7784896318106143
+  }
+ ],
+ "bootstrap_replicates": 200
+}
