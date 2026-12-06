@@ -3,3 +3,5 @@ __pycache__/
 data/raw/
 EXPLAIN.tmp.md
 QUESTIONS.md
+node_modules/
+web/public/data/

@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #eadbc0;
+  --color-paper-light: #f4ead6;
+  --color-paper-dark: #d9c6a3;
+  --color-ink: #2a1d14;
+  --color-ink-soft: #5c4636;
+  --color-bin: #3a2a1f;
+  --color-leaf: #d08a1e;
+  --color-leaf-deep: #8f520c;
+  --color-beet: #7a2448;
+  --color-beet-light: #b0577c;
+  --font-display: "Big Shoulders Stencil Display", "Arial Narrow", sans-serif;
+  --font-sans: "Public Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 248, 230, 0.7), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.24 0 0 0 0 0.12 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.fibers {
+  background-image:
+    repeating-linear-gradient(87deg, rgba(90, 60, 30, 0.035) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(-4deg, rgba(90, 60, 30, 0.03) 0 1px, transparent 1px 13px);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-beet);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
