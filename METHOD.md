@@ -93,8 +93,6 @@ Threshold check against held-out leaf tons:
 
 The 40 point rule does separate better estimates from worse ones (0.86 answered against 0.78 for all). The threshold has not been changed.
 
-## Open for her
+## Decision on the result (hers, Dec 5, 2026)
 
-- B loses to A on the held-out check. Options: keep B and report that honestly, make A the main estimator with B as a comparison, or change B (for example yard loading per district that varies by season). Any change made after seeing the held-out result costs that check its independence.
-- A and B disagree on what February holds, which is where they disagree most. A assumes February has no yard. B, pulled by the WCS shares, puts yard in every month.
-- Whether to keep the 40 point threshold.
+B stays the reported model, because it was chosen before the held-out test was run. The loss is reported openly: the simpler winter floor baseline A ranks districts better on the held-out leaf check (0.66 against 0.57 on yard share), while B's citywide totals agree with the 2023 study by construction and A's do not. B will not be tuned any further against the leaf check. The 40 point decline rule and the other defaults listed under "As built" are kept.
