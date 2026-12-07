@@ -90,15 +90,15 @@ function slides(v: Validation): ReactNode[] {
         <Card>
           <h3 className="font-display text-2xl font-extrabold uppercase">What is wrong</h3>
           <p className="mt-2 text-lg leading-relaxed">
-            The city publishes one compost tonnage per district per month, and that number mixes food scraps with leaves and yard trimmings. A leafy district can
-            post a high compost number while capturing little food, so food-scrap outreach cannot tell where it is needed.
+            The city reports one compost weight per district per month. Since October 2024 that weight includes leaves and yard trimmings, so a leafy
+            district can look like a strong food-scrap district while keeping little food out of landfill.
           </p>
         </Card>
         <Card>
           <h3 className="font-display text-2xl font-extrabold uppercase">How success is measured</h3>
           <p className="mt-2 text-lg leading-relaxed">
-            A district-by-month food share that ranks districts the same way as independent evidence of their yard waste, agrees with the 2023 Waste
-            Characterization Study citywide, and says "cannot tell" instead of guessing when its range is too wide.
+            The districts rank in the same order as the city's old leaf pickup tonnage, the citywide split agrees with the 2023 Waste Characterization
+            Study, and when the range is wider than 40 points the tool says it cannot tell.
           </p>
         </Card>
       </div>
