@@ -31,7 +31,7 @@ export default function History({ data, district, monthIndex, onMonth }: Props) 
               {r && !r.declined && (
                 <span className="flex w-full flex-col overflow-hidden rounded-t-[3px]" style={{ height: `${h}%` }}>
                   <span className="bg-leaf" style={{ flex: 1 - r.food_share! }} />
-                  <span className="bg-beet" style={{ flex: r.food_share! }} />
+                  <span className="bg-lunch" style={{ flex: r.food_share! }} />
                 </span>
               )}
               {!r && <span className="block h-[3px] w-full bg-ink-soft/30" />}

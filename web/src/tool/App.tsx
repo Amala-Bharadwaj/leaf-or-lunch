@@ -24,7 +24,7 @@ function Legend() {
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-ink-soft">
       <div className="min-w-56 flex-1">
-        <div className="h-3 rounded-full" style={{ background: "linear-gradient(90deg,#d08a1e,#ecdec4,#7a2448)" }} />
+        <div className="h-3 rounded-full" style={{ background: "linear-gradient(90deg,#4caf32,#ecdec4,#c4462c)" }} />
         <div className="mt-1 flex justify-between">
           <span>Mostly yard waste</span>
           <span>Mostly food</span>
@@ -70,7 +70,7 @@ export default function App() {
         <div className="relative mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-4 px-5 pt-6 pb-5">
           <div>
             <h1 className="font-display text-5xl leading-[0.85] font-black tracking-wide uppercase sm:text-6xl">
-              Leaf <span className="text-leaf">or</span> Lunch
+              <span className="text-leaf-bright">Leaf</span> or <span className="text-lunch-bright">Lunch</span>
             </h1>
             <p className="mt-2 max-w-xl text-paper-light/85">How much of each New York City district's curbside compost is food scraps, and how much is leaves and yard trimmings.</p>
           </div>
@@ -81,10 +81,14 @@ export default function App() {
             <a className="rounded-full border border-paper-light/30 px-4 py-3 hover:bg-paper-light/10" href={`${import.meta.env.BASE_URL}deck.html`}>
               Pitch deck
             </a>
-            <a className="rounded-full bg-leaf px-4 py-3 text-ink hover:bg-paper-light" href={REPO_URL}>
+            <a className="rounded-full bg-leaf-bright px-4 py-3 text-ink hover:bg-paper-light" href={REPO_URL}>
               Code
             </a>
           </nav>
+        </div>
+        <div className="relative flex h-1.5">
+          <span className="flex-1 bg-leaf" />
+          <span className="flex-1 bg-lunch" />
         </div>
       </header>
 
@@ -95,7 +99,7 @@ export default function App() {
           <section aria-label="Map" className="relative overflow-hidden rounded-2xl border border-ink/15 bg-paper-light/60">
             {wide && (
               <div className="pointer-events-none absolute inset-0">
-                <Topography color="#8f520c" lightMode speed={0} intro={false} mouseInteraction={false} clickEffect="none" tilt={0} opacity={0.28} glow={0} fog={0} depthOfField={0} lineCount={26} />
+                <Topography color="#256b1a" lightMode speed={0} intro={false} mouseInteraction={false} clickEffect="none" tilt={0} opacity={0.28} glow={0} fog={0} depthOfField={0} lineCount={26} />
               </div>
             )}
             <div className="relative p-3 sm:p-5">
@@ -142,7 +146,7 @@ export default function App() {
                 rightIcon={<span className="text-xs font-semibold">2026</span>}
                 ticks={januaries}
                 trackColor="#d9c6a3"
-                rangeColor="#7a2448"
+                rangeColor="#4caf32"
                 thumbColor="#2a1d14"
                 iconColor="#5c4636"
                 thickness={10}
@@ -166,7 +170,7 @@ export default function App() {
               waste ranked districts better than this model (0.66 against 0.57). The model was chosen before that check and is reported as it is.
             </p>
             <p className="mt-3">
-              <a className="font-semibold text-beet underline underline-offset-4" href={REPO_URL}>
+              <a className="font-semibold text-lunch-deep underline underline-offset-4" href={REPO_URL}>
                 Read the full method and code
               </a>
             </p>

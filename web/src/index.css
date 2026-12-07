@@ -7,10 +7,12 @@
   --color-ink: #2a1d14;
   --color-ink-soft: #5c4636;
   --color-bin: #3a2a1f;
-  --color-leaf: #d08a1e;
-  --color-leaf-deep: #8f520c;
-  --color-beet: #7a2448;
-  --color-beet-light: #b0577c;
+  --color-leaf: #4caf32;
+  --color-leaf-bright: #7cc443;
+  --color-leaf-deep: #256b1a;
+  --color-lunch: #d63c22;
+  --color-lunch-bright: #ff6a45;
+  --color-lunch-deep: #b8321a;
   --font-display: "Big Shoulders Stencil Display", "Arial Narrow", sans-serif;
   --font-sans: "Public Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -44,7 +46,7 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-beet);
+  outline: 3px solid var(--color-lunch-deep);
   outline-offset: 3px;
 }
 
@@ -53,4 +55,12 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.name-split .split-word:nth-child(1) {
+  color: #2e7d22;
+}
+
+.name-split .split-word:nth-child(3) {
+  color: var(--color-lunch);
 }

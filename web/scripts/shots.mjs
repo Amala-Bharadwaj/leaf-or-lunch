@@ -19,7 +19,7 @@ for (const [name, path, viewport] of shots) {
   if (name === "deck-desktop") {
     for (let i = 2; i <= 9; i++) {
       await page.keyboard.press("ArrowRight");
-      await page.waitForTimeout(1600);
+      await page.waitForTimeout(2600);
       await page.screenshot({ path: `${out}/deck-slide-${i}.png` });
     }
   }

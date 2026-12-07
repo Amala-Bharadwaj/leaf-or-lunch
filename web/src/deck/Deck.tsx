@@ -38,7 +38,7 @@ function Title({ children }: { children: ReactNode }) {
 
 function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <SpotlightCard theme="light" spotlightColor="rgba(208, 138, 30, 0.4)" className={`!rounded-2xl !p-6 ${className}`} style={{ "--spotlight-card-surface": "#f4ead6" } as React.CSSProperties}>
+    <SpotlightCard theme="light" spotlightColor="rgba(76, 175, 50, 0.3)" className={`!rounded-2xl !p-6 ${className}`} style={{ "--spotlight-card-surface": "#f4ead6" } as React.CSSProperties}>
       {children}
     </SpotlightCard>
   );
@@ -61,8 +61,8 @@ function slides(v: Validation): ReactNode[] {
         <SplitText
           text="Leaf or Lunch"
           tag="h1"
-          className="mt-3 font-display text-7xl leading-[0.85] font-black tracking-wide uppercase sm:text-9xl"
-          splitType="chars"
+          className="name-split mt-3 font-display text-7xl leading-[0.85] font-black tracking-wide uppercase sm:text-9xl"
+          splitType="words, chars"
           delay={45}
           textAlign="left"
         />
@@ -75,10 +75,10 @@ function slides(v: Validation): ReactNode[] {
           variant="tiles"
           theme="light"
           trigger="auto"
-          accentColor="#7a2448"
+          accentColor="#d63c22"
           gravity={0.7}
           fontSize="clamp(1rem, 2.2vw, 1.6rem)"
-          style={{ "--falling-text-tile": "linear-gradient(180deg,#e7a63c,#d08a1e)", "--falling-text-tile-ink": "#2a1d14" } as React.CSSProperties}
+          style={{ "--falling-text-tile": "linear-gradient(180deg,#7cc443,#4caf32)", "--falling-text-tile-ink": "#2a1d14" } as React.CSSProperties}
         />
       </div>
     </div>,
@@ -119,7 +119,7 @@ function slides(v: Validation): ReactNode[] {
           <p className="text-lg">November tons divided by February tons, 2025 to 2026</p>
           <div className="mt-4 flex items-end gap-6">
             <div>
-              <p className="tabular font-display text-6xl font-black text-beet">1.2</p>
+              <p className="tabular font-display text-6xl font-black text-lunch">1.2</p>
               <p className="text-ink-soft">Manhattan 5, almost no yards</p>
             </div>
             <div>
@@ -137,13 +137,13 @@ function slides(v: Validation): ReactNode[] {
       <Title>What the model sees, and what it never sees</Title>
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          [59, "", "community districts, DSNY monthly tonnage, October 2022 to October 2026"],
-          [dm.served, "", "district-months with curbside compost service"],
-          [wcs["fall 2022"].study * 100, "%", `yard waste in the compost bin, fall 2022 (spring 2023: ${pct1(wcs["spring 2023"].study)}), 2023 Waste Characterization Study`],
-          [v.held_out_leaf_districts, "", "districts with leaf tons from the old separate leaf pickup, held out from fitting"],
-        ].map(([n, suffix, label]) => (
+          [59, "", "text-lunch", "community districts, DSNY monthly tonnage, October 2022 to October 2026"],
+          [dm.served, "", "text-lunch", "district-months with curbside compost service"],
+          [wcs["fall 2022"].study * 100, "%", "text-leaf-deep", `yard waste in the compost bin, fall 2022 (spring 2023: ${pct1(wcs["spring 2023"].study)}), 2023 Waste Characterization Study`],
+          [v.held_out_leaf_districts, "", "text-lunch", "districts with leaf tons from the old separate leaf pickup, held out from fitting"],
+        ].map(([n, suffix, color, label]) => (
           <Card key={String(label)}>
-            <p className="tabular font-display text-6xl font-black text-beet">
+            <p className={`tabular font-display text-6xl font-black ${color}`}>
               <CountUp to={Number(n)} decimals={Number(n) % 1 ? 1 : 0} separator="," suffix={String(suffix)} duration={1.2} />
             </p>
             <p className="mt-2 leading-snug text-ink-soft">{label}</p>
@@ -157,7 +157,7 @@ function slides(v: Validation): ReactNode[] {
       <Title>Food plus yard, fitted across all districts</Title>
       <div className="mt-8 grid gap-5 md:grid-cols-3">
         <Card>
-          <p className="font-display text-5xl font-black text-beet">1</p>
+          <p className="font-display text-5xl font-black text-lunch">1</p>
           <h3 className="mt-1 font-display text-2xl font-extrabold uppercase">Food curve</h3>
           <p className="mt-2 leading-relaxed">Food follows the month-to-month pattern of the 12 Manhattan districts, which have almost no yards.</p>
         </Card>
@@ -181,7 +181,7 @@ function slides(v: Validation): ReactNode[] {
     <Slide key="decline">
       <Kicker>Saying no</Kicker>
       <Title>
-        {dm.answered.toLocaleString("en-US")} of {dm.served.toLocaleString("en-US")} answered
+        <span className="text-lunch">{dm.answered.toLocaleString("en-US")}</span> of {dm.served.toLocaleString("en-US")} answered
       </Title>
       <div className="mt-8 grid gap-5 md:grid-cols-2">
         <Card>
@@ -207,7 +207,7 @@ function slides(v: Validation): ReactNode[] {
               {v.width_threshold_sweep
                 .filter((s) => [20, 40, 100].includes(s.max_width_points))
                 .map((s) => (
-                  <tr key={s.max_width_points} className={s.max_width_points === 40 ? "font-bold text-beet" : ""}>
+                  <tr key={s.max_width_points} className={s.max_width_points === 40 ? "font-bold text-lunch-deep" : ""}>
                     <td className="py-1">{s.max_width_points === 100 ? "No limit" : `${s.max_width_points} points`}</td>
                     <td>{pct0(s.answered_share_of_eligible)}</td>
                     <td>{r2(s.spearman_answered)}</td>
@@ -235,7 +235,7 @@ function slides(v: Validation): ReactNode[] {
                 <td className="py-1.5">Model, chosen before the test</td>
                 <td className="text-right font-display text-3xl font-black">{r2(rho.model_b_fall_yard_share)}</td>
               </tr>
-              <tr className="text-beet">
+              <tr className="text-lunch-deep">
                 <td className="py-1.5">Baseline: February holds no yard waste</td>
                 <td className="text-right font-display text-3xl font-black">{r2(rho.baseline_a_fall_yard_share)}</td>
               </tr>
@@ -303,12 +303,12 @@ function slides(v: Validation): ReactNode[] {
       <Kicker>What next</Kicker>
       <Title>Count the food, not the leaves</Title>
       <p className="mt-6 max-w-3xl text-xl leading-relaxed text-ink-soft">
-        Over the last 12 months the model puts the citywide food share of curbside compost at {pct0(v.citywide_food_share_last_12_months.model_b)}, and the baseline
-        at {pct0(v.citywide_food_share_last_12_months.baseline_a)}. Sorting compost by district in the next characterization study would settle which is right and
+        Over the last 12 months the model puts the citywide food share of curbside compost at <strong className="text-lunch-deep">{pct0(v.citywide_food_share_last_12_months.model_b)}</strong>, and the baseline
+        at <strong className="text-lunch-deep">{pct0(v.citywide_food_share_last_12_months.baseline_a)}</strong>. Sorting compost by district in the next characterization study would settle which is right and
         show where food-scrap outreach is needed.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <a href={TOOL_URL} className="rounded-full bg-beet px-7 py-4 text-lg font-semibold text-paper-light hover:bg-ink">
+        <a href={TOOL_URL} className="rounded-full bg-lunch px-7 py-4 text-lg font-semibold text-white hover:bg-ink">
           Open the tool
         </a>
         <a href={REPO_URL} className="rounded-full border-2 border-ink px-7 py-4 text-lg font-semibold hover:bg-ink hover:text-paper-light">
@@ -341,7 +341,7 @@ export default function Deck() {
   return (
     <div className="fibers relative h-dvh overflow-hidden">
       <div className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${i === 0 ? "opacity-100" : "opacity-35"}`}>
-        <Topography color="#8f520c" lightMode speed={0.12} tilt={38} opacity={0.5} lineCount={24} glow={0.2} mouseInteraction={false} clickEffect="none" />
+        <Topography color="#256b1a" lightMode speed={0.12} tilt={38} opacity={0.5} lineCount={24} glow={0.2} mouseInteraction={false} clickEffect="none" />
       </div>
       <Noise opacity={0.12} fps={12} blendMode="multiply" fixed />
       <AnimatePresence mode="wait">

@@ -47,12 +47,12 @@ export function percent(share: number) {
   return `${Math.round(share * 100)}%`;
 }
 
-const LEAF = [208, 138, 30];
+const LEAF = [76, 175, 50];
 const MID = [236, 222, 196];
-const BEET = [122, 36, 72];
+const LUNCH = [196, 70, 44];
 
 export function shareColor(foodShare: number) {
-  const [from, to, t] = foodShare < 0.5 ? [LEAF, MID, foodShare / 0.5] : [MID, BEET, (foodShare - 0.5) / 0.5];
+  const [from, to, t] = foodShare < 0.5 ? [LEAF, MID, foodShare / 0.5] : [MID, LUNCH, (foodShare - 0.5) / 0.5];
   const c = from.map((v, i) => Math.round(v + (to[i] - v) * t));
   return `rgb(${c.join(",")})`;
 }

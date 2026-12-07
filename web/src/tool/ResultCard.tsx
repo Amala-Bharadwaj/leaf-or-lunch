@@ -29,9 +29,9 @@ function Bin({ split }: { split?: Split }) {
           <path d="M22 30 H138 L128 196 Q127 202 120 202 H40 Q33 202 32 196 Z" />
         </clipPath>
         <pattern id="leaves" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
-          <rect width="22" height="22" fill="#d08a1e" />
-          <path d="M11 3 C5 8 5 14 11 19 C17 14 17 8 11 3 Z" fill="#e7a63c" />
-          <path d="M11 4 V19" stroke="#8f520c" strokeWidth="0.8" />
+          <rect width="22" height="22" fill="#4caf32" />
+          <path d="M11 3 C5 8 5 14 11 19 C17 14 17 8 11 3 Z" fill="#7cc443" />
+          <path d="M11 4 V19" stroke="#256b1a" strokeWidth="0.8" />
         </pattern>
       </defs>
       <g clipPath="url(#bin-body)">
@@ -40,7 +40,7 @@ function Bin({ split }: { split?: Split }) {
         {answered && (
           <>
             <rect x="0" y={top} width="160" height={foodTop - top} fill="url(#leaves)" />
-            <rect x="0" y={foodTop} width="160" height={bottom - foodTop + 10} fill="#7a2448" />
+            <rect x="0" y={foodTop} width="160" height={bottom - foodTop + 10} fill="#d63c22" />
             <rect x="0" y={highY} width="160" height={Math.max(lowY - highY, 1)} fill="#f4ead6" opacity="0.28" />
             <line x1="0" x2="160" y1={highY} y2={highY} stroke="#2a1d14" strokeDasharray="4 3" strokeWidth="1.4" />
             <line x1="0" x2="160" y1={lowY} y2={lowY} stroke="#2a1d14" strokeDasharray="4 3" strokeWidth="1.4" />
@@ -62,7 +62,7 @@ export default function ResultCard({ district, month, split }: { district: strin
   return (
     <SpotlightCard
       theme="light"
-      spotlightColor="rgba(208, 138, 30, 0.35)"
+      spotlightColor="rgba(76, 175, 50, 0.28)"
       className="!rounded-2xl !p-5 sm:!p-6"
       style={{ "--spotlight-card-surface": "#f4ead6" } as React.CSSProperties}
     >
@@ -81,14 +81,14 @@ export default function ResultCard({ district, month, split }: { district: strin
         <div aria-live="polite">
           {answered ? (
             <>
-              <p className="text-sm font-semibold tracking-wider text-beet uppercase">Food scraps</p>
-              <p className="tabular font-display text-7xl leading-none font-black text-beet">
+              <p className="inline-block rounded-full bg-lunch px-3 py-1 text-sm font-semibold tracking-wider text-white uppercase">Food scraps</p>
+              <p className="tabular mt-2 font-display text-7xl leading-none font-black text-lunch sm:text-8xl">
                 <CountUp key={`${district}${month}`} to={Math.round(split.food_share! * 100)} duration={0.6} suffix="%" trigger="load" />
               </p>
               <p className="tabular mt-1 text-sm text-ink">
                 Range {percent(split.food_share_low!)} to {percent(split.food_share_high!)}
               </p>
-              <p className="tabular mt-3 text-sm font-semibold tracking-wider text-leaf-deep uppercase">
+              <p className="tabular mt-3 inline-block rounded-full bg-leaf px-3 py-1 text-sm font-semibold tracking-wider text-ink uppercase">
                 Yard waste {percent(1 - split.food_share!)}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-ink-soft">
