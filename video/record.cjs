@@ -12,6 +12,7 @@ const WPM = 150;
 const LEAD = 0.7;
 const TAIL = 0.6;
 const SLOW = 4;
+const DUR = process.env.DUR ? JSON.parse(fs.readFileSync(process.env.DUR, 'utf8')) : {};
 const DECK = { width: 1536, scale: 1.25 };
 const TOOL = { width: 1440, scale: 4 / 3 };
 
@@ -33,7 +34,7 @@ function serve() {
 }
 
 function readScript() {
-  const text = fs.readFileSync(path.join(__dirname, 'SCRIPT.md'), 'utf8');
+  const text = fs.readFileSync(path.join(__dirname, process.env.SCRIPT || 'SCRIPT.md'), 'utf8');
   const lines = {};
   for (const m of text.matchAll(/^\*\*(\w+)\*\* \[[^\]]*\] (.+)$/gm)) lines[m[1]] = m[2].trim();
   return lines;
@@ -155,9 +156,10 @@ class Take {
 
   async say(id, text, action) {
     const t = this.now();
-    this.lines.push({ id, text, t });
+    const dur = DUR[id];
+    this.lines.push({ id, text, t, ...(dur && { dur }) });
     await action?.();
-    const left = (text.split(/\s+/).length / WPM) * 60 + 0.35 - (this.now() - t);
+    const left = (dur ?? (text.split(/\s+/).length / WPM) * 60) + 0.35 - (this.now() - t);
     if (left > 0) await sleep(left * 1000);
     else console.warn(`${id}: action ran ${(-left).toFixed(1)} s past the line`);
   }

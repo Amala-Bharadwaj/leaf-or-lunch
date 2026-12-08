@@ -1,6 +1,6 @@
 """Join the recorded takes into one MP4 with crossfades, eased zooms and burned-in subtitles.
 
-Usage: python video/compose.py <takes dir> <out.mp4>
+Usage: python video/compose.py <takes dir> <out.mp4> [voice dir]
 """
 import bisect
 import json
@@ -11,6 +11,7 @@ import textwrap
 from pathlib import Path
 
 import imageio_ffmpeg
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1920, 1080, 30
@@ -100,7 +101,20 @@ def srt_time(t):
     return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
 
 
-def main(src, out):
+def voice_track(takes, starts, total, voice, path):
+    sr = 48000
+    track = np.zeros(int((total + 1) * sr), np.float32)
+    for take, start in zip(takes, starts):
+        for line in take.lines:
+            clip = np.fromfile(Path(voice) / f"{line['id']}.f32", np.float32)
+            a = int((start + line["t"]) * sr)
+            track[a:a + len(clip)] += clip[:len(track) - a]
+    track = track[:int(total * sr)]
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-",
+                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(sr), str(path)], input=track.tobytes(), check=True)
+
+
+def main(src, out, voice=None):
     takes = [Take(p) for p in sorted(Path(src).iterdir()) if (p / "take.json").exists()]
     starts, t = [], 0.0
     for take in takes:
@@ -112,9 +126,10 @@ def main(src, out):
     for take, start in zip(takes, starts):
         for line in take.lines:
             t = start + line["t"]
+            rate = len(line["text"].split()) / line["dur"] if "dur" in line else WPS
             for chunk in chunks(line["text"]):
                 cues.append([t, chunk])
-                t += len(chunk.split()) / WPS
+                t += len(chunk.split()) / rate
     for n, cue in enumerate(cues):
         cue.append(cues[n + 1][0] - 0.12 if n + 1 < len(cues) else total - FADE)
     Path(out).with_suffix(".srt").write_text(
@@ -146,8 +161,16 @@ def main(src, out):
         ffmpeg.stdin.write(frame.tobytes())
     ffmpeg.stdin.close()
     ffmpeg.wait()
+    if voice:
+        wav = Path(out).with_suffix(".voice.wav")
+        voice_track(takes, starts, total, voice, wav)
+        silent = Path(out).with_suffix(".silent.mp4")
+        Path(out).replace(silent)
+        subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav), "-c:v", "copy",
+                        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)], check=True)
+        silent.unlink()
     print(f"{out}: {total:.1f} s, {len(cues)} lines")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])

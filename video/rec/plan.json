@@ -1,0 +1,15 @@
+{"dir": "C:/Users/amala/Downloads/",
+ "transcripts": "C:/Users/amala/hackathons-dec2026/ai-for-medicine/video/voice_raw/transcripts.json",
+ "lines": [
+  {"id": "B1", "src": "New Recording 3 (2).m4a", "from": 1.4, "to": 13.5},
+  {"id": "B2", "src": "New Recording 3 (2).m4a", "from": 14.7, "to": 22.2},
+  {"id": "B3", "src": "New Recording 3 (2).m4a", "parts": [[23.1, 29.05], [57.66, 63.3]], "gap": 0.28},
+  {"id": "B4", "src": "New Recording 3 (2).m4a", "from": 63.8, "to": 71.0},
+  {"id": "B5", "src": "New Recording 3 (2).m4a", "from": 71.7, "to": 78.7},
+  {"id": "B6", "src": "New Recording 3 (2).m4a", "from": 80.4, "to": 84.6},
+  {"id": "B7", "src": "New Recording 3 (2).m4a", "from": 85.8, "to": 96.4},
+  {"id": "B8", "src": "New Recording 3 (2).m4a", "from": 97.4, "to": 107.2},
+  {"id": "B9", "src": "New Recording 3 (2).m4a", "parts": [[113.05, 120.15], [127.1, 131.4], [131.98, 136.0]], "gap": 0.3},
+  {"id": "B10", "src": "New Recording 3 (2).m4a", "from": 142.1, "to": 149.2},
+  {"id": "B11", "src": "New Recording 3 (2).m4a", "parts": [[168.2, 169.74], [170.18, 173.3]], "gap": 0.06}
+ ]}

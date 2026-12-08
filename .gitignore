@@ -5,3 +5,7 @@ EXPLAIN.tmp.md
 QUESTIONS.md
 node_modules/
 web/public/data/
+video/rec/takes/
+video/rec/voice/
+video/rec/record.log
+submission/

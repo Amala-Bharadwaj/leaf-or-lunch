@@ -88,8 +88,8 @@ export default function ResultCard({ district, month, split }: { district: strin
               <p className="tabular mt-1 text-sm text-ink">
                 Range {percent(split.food_share_low!)} to {percent(split.food_share_high!)}
               </p>
-              <p className="tabular mt-3 inline-block rounded-full bg-leaf px-3 py-1 text-sm font-semibold tracking-wider text-ink uppercase">
-                Yard waste {percent(1 - split.food_share!)}
+              <p className="mt-3 inline-block rounded-full bg-leaf px-3 py-1 text-sm font-semibold tracking-wider text-ink uppercase">
+                Yard waste <span className="tracking-normal">{percent(1 - split.food_share!)}</span>
               </p>
               <p className="mt-3 text-sm leading-relaxed text-ink-soft">
                 About {Math.round(split.food_tons!).toLocaleString("en-US")} tons of food and {Math.round(split.yard_tons!).toLocaleString("en-US")} tons of
