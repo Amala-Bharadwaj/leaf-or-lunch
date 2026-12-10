@@ -57,7 +57,7 @@ function slides(v: Validation): ReactNode[] {
   return [
     <div key="hero" className="relative flex h-full flex-col">
       <div className="relative mx-auto w-full max-w-6xl px-6 pt-14 sm:px-10">
-        <Kicker>Arbiter Hacks V1, Rethinking Waste</Kicker>
+        <Kicker>Rethinking waste in New York City</Kicker>
         <SplitText
           text="Leaf or Lunch"
           tag="h1"
